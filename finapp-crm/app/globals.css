@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+html,
+body {
+  background: #0a0a0f;
+  color: #e8e8f0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-body);
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(139, 125, 255, 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(255, 159, 64, 0.05), transparent);
+  background-attachment: fixed;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #252535;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #353548;
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(139, 125, 255, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(139, 125, 255, 0.5); }
+}
+
+.animate-fadeIn { animation: fadeIn 0.4s ease-out; }
+.animate-scaleIn { animation: scaleIn 0.3s ease-out; }
+.animate-slideIn { animation: slideIn 0.3s ease-out; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+/* Inputs sem estilo padrão */
+input, textarea, select, button {
+  font-family: inherit;
+}
+
+/* Card base */
+.card {
+  background: linear-gradient(135deg, rgba(19, 19, 28, 0.9), rgba(26, 26, 38, 0.6));
+  border: 1px solid rgba(37, 37, 53, 0.8);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+}
+
+.card-elevated {
+  background: linear-gradient(135deg, rgba(26, 26, 38, 0.95), rgba(19, 19, 28, 0.85));
+  border: 1px solid rgba(139, 125, 255, 0.2);
+}
+
+/* Botão primário */
+.btn-primary {
+  background: linear-gradient(135deg, #8B7DFF, #6B5DDF);
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(139, 125, 255, 0.4);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #9B8DFF, #7B6DEF);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px rgba(139, 125, 255, 0.3);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e8e8f0;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Input */
+.input {
+  background: rgba(10, 10, 15, 0.6);
+  border: 1px solid rgba(37, 37, 53, 0.8);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  color: #e8e8f0;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+.input:focus {
+  outline: none;
+  border-color: #8B7DFF;
+  box-shadow: 0 0 0 3px rgba(139, 125, 255, 0.15);
+}
+.input::placeholder {
+  color: #6B6B7E;
+}
+
+/* Hide number input arrows */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
